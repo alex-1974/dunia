@@ -19,7 +19,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / ".qualification"
-CANDIDATE = "526cdf850cbb5ab744e1a3bb857753543004837e"
+CANDIDATE = "795cb2e21f3098ff94f7bac7f68b0aa43bc1ab67"
 VERSIONS = {
     "color-d": "0.4.0", "compression-d": "0.3.0", "containers-d": "0.3.1",
     "error-d": "0.4.2", "imageio-d": "0.1.1", "imagery-d": "0.5.0",
@@ -277,7 +277,7 @@ def verify(exe, folder, q, baseline=False):
             "assertion_probe": "passed", "whole_vs_roi": "exact"}
 
 
-def prepare_recipe(name, candidate_repo=None):
+def prepare_recipe(name, candidate_repo=None, candidate_ref=CANDIDATE):
     folder = WORK / name
     folder.mkdir(parents=True, exist_ok=True)
     dependencies = {"imagery-d": "~>0.5.0", "imageio-d": "~>0.1.1",
@@ -285,17 +285,21 @@ def prepare_recipe(name, candidate_repo=None):
     versions = dict(VERSIONS)
     if candidate_repo:
         vendor = WORK / "vendor" / "imageio-d"
+        marker = vendor / ".qualified-source-commit"
+        if vendor.exists() and (not marker.exists() or marker.read_text().strip() != candidate_ref):
+            raise RuntimeError("Existing provider snapshot differs; select a fresh --work-root")
         if not vendor.exists():
             vendor.mkdir(parents=True)
             # Binary archive stays within this consumer; never run builds in sibling.
             tar_path = WORK / "imageio-candidate.tar"
             with tar_path.open("wb") as f:
-                subprocess.run(["git", "-C", str(candidate_repo), "archive", CANDIDATE], stdout=f, check=True)
+                subprocess.run(["git", "-C", str(candidate_repo), "archive", candidate_ref], stdout=f, check=True)
             subprocess.run(["tar", "-xf", str(tar_path), "-C", str(vendor)], check=True)
+            marker.write_text(candidate_ref + "\n")
         dependencies["imageio-d"] = {"path": "../vendor/imageio-d"}
         versions["imageio-d"] = {"path": "../vendor/imageio-d"}
     recipe = dict(name=f"dunia-preview-{name}", targetType="executable", targetName="preview",
-                  sourcePaths=["../../source"], dependencies=dependencies,
+                  sourcePaths=[os.path.relpath(ROOT / "source", folder)], dependencies=dependencies,
                   buildTypes={"checked-optimized": {"buildOptions": ["optimize", "inline", "debugInfo"]}})
     dump(folder / "dub.json", recipe)
     dump(folder / "dub.selections.json", dict(fileVersion=1, versions=versions))
@@ -321,14 +325,20 @@ def prepare_recipe(name, candidate_repo=None):
 
 
 def main():
+    global WORK
     parser = argparse.ArgumentParser()
     parser.add_argument("--fixtures-only", action="store_true")
     parser.add_argument("--candidate-repo", type=Path)
+    parser.add_argument("--candidate-ref", default=CANDIDATE, help="Exact 40-character provider commit")
+    parser.add_argument("--work-root", type=Path, default=WORK, help="Private generated evidence/cache root")
     parser.add_argument("--dmd-floor", type=Path)
     parser.add_argument("--dmd-current", type=Path)
     parser.add_argument("--ldc", type=Path)
     args = parser.parse_args()
-    WORK.mkdir(exist_ok=True)
+    if len(args.candidate_ref) != 40 or any(c not in "0123456789abcdef" for c in args.candidate_ref):
+        parser.error("--candidate-ref must be an exact lowercase 40-character commit")
+    WORK = args.work_root.resolve()
+    WORK.mkdir(parents=True, exist_ok=True)
     # Avoid core dumps from the deliberate assertion canary.
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     fixtures_dir, q = fixtures()
@@ -337,9 +347,11 @@ def main():
         return
     if not all([args.candidate_repo, args.dmd_floor, args.dmd_current, args.ldc]):
         parser.error("Qualification requires --candidate-repo, --dmd-floor, --dmd-current and --ldc")
-    report = dict(candidate_commit=CANDIDATE, released_dependencies=VERSIONS, cells=[])
+    report = dict(candidate_commit=args.candidate_ref, released_dependencies=VERSIONS,
+        source_sha256={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in [*sorted((ROOT/"source").glob("*.d")),Path(__file__).resolve()]}, cells=[])
     baseline = prepare_recipe("released")
-    candidate = prepare_recipe("candidate", args.candidate_repo)
+    candidate = prepare_recipe("candidate", args.candidate_repo, args.candidate_ref)
     for provider, folder, compiler, kind in [
         ("released", baseline, args.dmd_current, "debug"),
         *[("candidate", candidate, c, b) for c in [args.dmd_floor, args.dmd_current, args.ldc]

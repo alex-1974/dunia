@@ -1,0 +1,8 @@
+Consumer frozen commit: 960bf6d1aeada3bfd18390fd3a94cb158c971482
+Imageio candidate archive: 526cdf850cbb5ab744e1a3bb857753543004837e
+Verified copied candidate against evidence archive: 244 files
+DMD64 D Compiler v2.113.0
+Copyright (C) 1999-2026 by The D Language Foundation, All Rights Reserved written by Walter Bright
+
+Run: python3 /tmp/dunia-preview-independent-review/check.py
+No author tests executed. One independent DMD checked-optimized build.

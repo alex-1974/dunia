@@ -183,6 +183,7 @@ private RasterLease!ubyte readOwned(string path, InputLevel level, Region2D roi,
         info.samplesPerPixel == bands &&
         (info.bitsPerSample == 8 || (bands == 3 && info.bitsPerSample == 0)) && info.compression == 1 &&
         info.planarConfiguration == 1 && !info.tileCount && info.rowsPerStrip &&
+        info.nextIfdOffset == 0 &&
         info.rowsPerStrip <= info.height && info.photometric == (bands == 3 ? 2 : 1),
         "Only declared u8 chunky uncompressed RGB/gray strip TIFF levels supported");
     // Embedded georeferencing/NoData is outside this manifest-only profile.
@@ -192,9 +193,9 @@ private RasterLease!ubyte readOwned(string path, InputLevel level, Region2D roi,
         "Embedded spatial/NoData metadata requires a separately qualified adapter");
     enforce(plan.plan.encodedBytes <= maxFileBytes && plan.plan.decodedBytes <= maxRoiPixels*bands,
         "TIFF plan exceeds preview budget");
-    // TIFF RGB BitsPerSample can be an out-of-line array. inspect/plan report
-    // zero until the decoder validates its uniform values. materializeUbyte
-    // below requires actual native u8; no unknown sample format is interpreted.
+    // Older released inspection can leave a component-depth array unresolved.
+    // Successful decoding and materializeUbyte must still establish native u8;
+    // the qualified provider rejects signed or malformed SampleFormat tags.
     auto decoded = openTiffRegion(source,roi.x,roi.y,roi.width,roi.height);
     enforce(decoded.ok, "TIFF decode failed: " ~ decoded.error.to!string);
     auto owned = materializeUbyte(decoded.image.region,maxRoiPixels*bands);
@@ -334,7 +335,10 @@ class PreviewSession
         candidate.statistics = stats.value();
         candidate.handoff = handoff(q,level,roi,index);
         // The scalar sources describe the local owned ROI grid, not the parent.
-        level.spatial.affine = affine(candidate.handoff["affine"]);
+        // Input origin bounds apply to the manifest. Translating that validated
+        // grid into an ROI can legitimately cross the input-origin bound.
+        level.spatial.affine[0] += roi.x*level.spatial.affine[1];
+        level.spatial.affine[3] += roi.y*level.spatial.affine[5];
         auto red = bandSource(candidate,level,q.identity,q.revision~":"~level.revision,false,index);
         auto nir = bandSource(candidate,level,q.identity,q.revision~":"~level.revision,true,index);
         candidate.spectral = new SpectralValue[roi.width*roi.height];
