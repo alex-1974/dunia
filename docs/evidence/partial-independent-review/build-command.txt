@@ -1,0 +1,1 @@
+DUB_HOME=/tmp/dunia-preview-independent-review/dub-home dub build --cache=local --compiler=/home/alexander/dlang/dmd-2.113.0/linux/bin64/dmd --build=checked-optimized --force

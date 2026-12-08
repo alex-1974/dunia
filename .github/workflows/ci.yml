@@ -61,3 +61,6 @@ jobs:
 
       - name: Build
         run: dub build --compiler="$DC" --force
+
+      - name: Run existing theme application
+        run: ./dunia

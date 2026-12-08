@@ -1,0 +1,23 @@
+{
+  "cases": 47,
+  "unexpected": [
+    {
+      "case": "subifd-self",
+      "exit": 0,
+      "expected": 1,
+      "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+    },
+    {
+      "case": "extra-alpha-tag",
+      "exit": 0,
+      "expected": 1,
+      "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+    },
+    {
+      "case": "subifd-real",
+      "exit": 0,
+      "expected": 1,
+      "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+    }
+  ]
+}

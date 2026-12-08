@@ -1,0 +1,132 @@
+[
+  {
+    "case": "oracle",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "cancel-before-read",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "cancel-after-read",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "cancel-after-statistics",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "cancel-after-presentation",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "cancel-before-publish",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "all-invalid",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "old-seed",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "fine-missing-preserves-old",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "fine-missing-fresh-output",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "fine-mask-128",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "unequal-units",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "unequal-roles",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "unequal-grid",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "overflow-uint64",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "zero-coarse-target",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "source-budget",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "roi-budget",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "signed-nir-must-reject",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "explicit-unsigned-control",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "embedded-nodata-reject",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "actual-nir-dimension-mismatch",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "file-budget",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "translated-origin-boundary",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "case": "linked-ifd-profile",
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "case": "roi-boundary-16384",
+    "exit": 0,
+    "expected": 0
+  }
+]

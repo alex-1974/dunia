@@ -1,0 +1,8 @@
+{
+  "case": "subifd-next-link-control",
+  "actual_exit": 1,
+  "expected_exit": 1,
+  "output_exists": false,
+  "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nOnly declared u8 chunky uncompressed RGB/gray strip TIFF levels supported\n",
+  "second_ifd_offset": 198
+}

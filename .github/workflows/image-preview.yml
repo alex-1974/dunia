@@ -1,0 +1,46 @@
+name: bounded image-preview candidate
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [dmd-2.111.0, ldc-1.43.0]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: alex-1974/imageio-d
+          ref: 9ba87c56fee4e2a0a16e4a205dea520e9c000032
+          path: deps/imageio-candidate
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ${{ matrix.compiler }}
+          dub: '1.40.0'
+      - name: Build tracked preview recipe against released dependencies
+        run: dub build --root=preview --compiler="$DC" --force
+      - name: Qualify isolated preview package and released failure control
+        run: >-
+          python3 tests/qualify.py
+          --candidate-repo deps/imageio-candidate
+          --candidate-ref 9ba87c56fee4e2a0a16e4a205dea520e9c000032
+          --work-root .qualification/ci
+          --only-compiler "$DC"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-preview-${{ matrix.compiler }}
+          path: .qualification/ci/*.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-preview-report-${{ matrix.compiler }}
+          path: .qualification/ci/report.json

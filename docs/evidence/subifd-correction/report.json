@@ -1,0 +1,568 @@
+{
+  "candidate_commit": "9ba87c56fee4e2a0a16e4a205dea520e9c000032",
+  "released_dependencies": {
+    "color-d": "0.4.0",
+    "compression-d": "0.3.0",
+    "containers-d": "0.3.1",
+    "error-d": "0.4.2",
+    "imageio-d": "0.1.1",
+    "imagery-d": "0.5.0",
+    "mir-algorithm": "3.22.5",
+    "mir-core": "1.7.4",
+    "raster-d": "0.5.5",
+    "silly": "1.1.1",
+    "transport-d": "0.2.1"
+  },
+  "source_sha256": {
+    "source/app.d": "50a0e80bbc0476f8443423ba8c7b1b29aef6f81be0b6ea5807cd6a31bbe838b2",
+    "source/dunia/theme/selection.d": "189feabeea726b0abe9aa95d1769a0d0856e9cb461442a1d70af2b83cc70f1c5",
+    "preview/source/app.d": "90c045807d69a77b667b924f6d8525bbc2693bbd8dba185ca8ac5cf04054ff95",
+    "preview/source/dunia/preview_cli.d": "149001c9fc31af3993a77ad9634ab65a94f099d45152bfc2ddbe80357977891c",
+    "preview/source/preview.d": "9279a4eaec988e9567aaa7b0f5ecade58b15e51f9f78dd122e59c68a7d94faf1",
+    "tests/qualify.py": "d36d0ddf302a25e7ef09647ccf75cadf00becd0c34f98103942719c081a64b18"
+  },
+  "cells": [
+    {
+      "provider": "released",
+      "compiler": "/home/alexander/.local/bin/dmd-2.113.0",
+      "version": "DMD64 D Compiler v2.113.0",
+      "build": "debug",
+      "build_seconds": 5.363263516999723,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/imageio-d/0.1.1/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/released/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "expected_failure": "released imageio-d 0.1.1: TIFF decode failed: unsupportedLayout"
+    },
+    {
+      "provider": "candidate",
+      "compiler": "/home/alexander/.local/bin/dmd-2.111.0",
+      "version": "DMD64 D Compiler v2.111.0",
+      "build": "debug",
+      "build_seconds": 5.181453154997143,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/vendor/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "pixels_checked": 340,
+      "presentation_max_abs_error": 0.0,
+      "spectral_max_abs_error": 2.220446049250313e-16,
+      "presentation_tolerance": 1e-07,
+      "spectral_tolerance": 5e-16,
+      "cancellation_checkpoints": 5,
+      "negative_cases": [
+        "unit-mismatch",
+        "alpha",
+        "unknown-role",
+        "grid-mismatch",
+        "revision-mismatch",
+        "roi-outside",
+        "overflow",
+        "source-budget",
+        "gamma-zero",
+        "contrast",
+        "level-extent",
+        "unordered-levels",
+        "roi-budget",
+        "missing-role",
+        "nonbinary-mask",
+        "file-budget"
+      ],
+      "assertion_probe": "passed",
+      "whole_vs_roi": "exact",
+      "subifd_profile": "five controls passed"
+    },
+    {
+      "provider": "candidate",
+      "compiler": "/home/alexander/.local/bin/dmd-2.111.0",
+      "version": "DMD64 D Compiler v2.111.0",
+      "build": "checked-optimized",
+      "build_seconds": 26.52002480399824,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/vendor/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "pixels_checked": 340,
+      "presentation_max_abs_error": 0.0,
+      "spectral_max_abs_error": 2.220446049250313e-16,
+      "presentation_tolerance": 1e-07,
+      "spectral_tolerance": 5e-16,
+      "cancellation_checkpoints": 5,
+      "negative_cases": [
+        "unit-mismatch",
+        "alpha",
+        "unknown-role",
+        "grid-mismatch",
+        "revision-mismatch",
+        "roi-outside",
+        "overflow",
+        "source-budget",
+        "gamma-zero",
+        "contrast",
+        "level-extent",
+        "unordered-levels",
+        "roi-budget",
+        "missing-role",
+        "nonbinary-mask",
+        "file-budget"
+      ],
+      "assertion_probe": "passed",
+      "whole_vs_roi": "exact",
+      "subifd_profile": "five controls passed"
+    },
+    {
+      "provider": "candidate",
+      "compiler": "/home/alexander/.local/bin/dmd-2.113.0",
+      "version": "DMD64 D Compiler v2.113.0",
+      "build": "debug",
+      "build_seconds": 5.354351977999613,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/vendor/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "pixels_checked": 340,
+      "presentation_max_abs_error": 0.0,
+      "spectral_max_abs_error": 2.220446049250313e-16,
+      "presentation_tolerance": 1e-07,
+      "spectral_tolerance": 5e-16,
+      "cancellation_checkpoints": 5,
+      "negative_cases": [
+        "unit-mismatch",
+        "alpha",
+        "unknown-role",
+        "grid-mismatch",
+        "revision-mismatch",
+        "roi-outside",
+        "overflow",
+        "source-budget",
+        "gamma-zero",
+        "contrast",
+        "level-extent",
+        "unordered-levels",
+        "roi-budget",
+        "missing-role",
+        "nonbinary-mask",
+        "file-budget"
+      ],
+      "assertion_probe": "passed",
+      "whole_vs_roi": "exact",
+      "subifd_profile": "five controls passed"
+    },
+    {
+      "provider": "candidate",
+      "compiler": "/home/alexander/.local/bin/dmd-2.113.0",
+      "version": "DMD64 D Compiler v2.113.0",
+      "build": "checked-optimized",
+      "build_seconds": 23.084133053002006,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/vendor/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "pixels_checked": 340,
+      "presentation_max_abs_error": 0.0,
+      "spectral_max_abs_error": 2.220446049250313e-16,
+      "presentation_tolerance": 1e-07,
+      "spectral_tolerance": 5e-16,
+      "cancellation_checkpoints": 5,
+      "negative_cases": [
+        "unit-mismatch",
+        "alpha",
+        "unknown-role",
+        "grid-mismatch",
+        "revision-mismatch",
+        "roi-outside",
+        "overflow",
+        "source-budget",
+        "gamma-zero",
+        "contrast",
+        "level-extent",
+        "unordered-levels",
+        "roi-budget",
+        "missing-role",
+        "nonbinary-mask",
+        "file-budget"
+      ],
+      "assertion_probe": "passed",
+      "whole_vs_roi": "exact",
+      "subifd_profile": "five controls passed"
+    },
+    {
+      "provider": "candidate",
+      "compiler": "/home/alexander/.local/bin/ldc-1.43.0",
+      "version": "LDC - the LLVM D compiler (1.43.0):",
+      "build": "debug",
+      "build_seconds": 8.605603017997055,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/vendor/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "pixels_checked": 340,
+      "presentation_max_abs_error": 0.0,
+      "spectral_max_abs_error": 2.220446049250313e-16,
+      "presentation_tolerance": 1e-07,
+      "spectral_tolerance": 5e-16,
+      "cancellation_checkpoints": 5,
+      "negative_cases": [
+        "unit-mismatch",
+        "alpha",
+        "unknown-role",
+        "grid-mismatch",
+        "revision-mismatch",
+        "roi-outside",
+        "overflow",
+        "source-budget",
+        "gamma-zero",
+        "contrast",
+        "level-extent",
+        "unordered-levels",
+        "roi-budget",
+        "missing-role",
+        "nonbinary-mask",
+        "file-budget"
+      ],
+      "assertion_probe": "passed",
+      "whole_vs_roi": "exact",
+      "subifd_profile": "five controls passed"
+    },
+    {
+      "provider": "candidate",
+      "compiler": "/home/alexander/.local/bin/ldc-1.43.0",
+      "version": "LDC - the LLVM D compiler (1.43.0):",
+      "build": "checked-optimized",
+      "build_seconds": 31.377131882996764,
+      "selected_packages": {
+        "imageio-d": {
+          "version": "0.1.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/vendor/imageio-d/"
+        },
+        "compression-d": {
+          "version": "0.3.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/compression-d/0.3.0/compression-d/"
+        },
+        "transport-d": {
+          "version": "0.2.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/transport-d/0.2.1/transport-d/"
+        },
+        "containers-d": {
+          "version": "0.3.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/containers-d/0.3.1/containers-d/"
+        },
+        "error-d": {
+          "version": "0.4.2",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/error-d/0.4.2/error-d/"
+        },
+        "imagery-d": {
+          "version": "0.5.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/imagery-d/0.5.0/imagery-d/"
+        },
+        "color-d": {
+          "version": "0.4.0",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/color-d/0.4.0/color-d/"
+        },
+        "raster-d": {
+          "version": "0.5.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/raster-d/0.5.5/raster-d/"
+        },
+        "mir-algorithm": {
+          "version": "3.22.5",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-algorithm/3.22.5/mir-algorithm/"
+        },
+        "mir-core": {
+          "version": "1.7.4",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/mir-core/1.7.4/mir-core/"
+        },
+        "silly": {
+          "version": "1.1.1",
+          "path": "/home/alexander/Dokumente/ChatGPT/dunia-image-pipeline/.qualification/subifd-final/candidate/.dub/packages/silly/1.1.1/silly/"
+        }
+      },
+      "pixels_checked": 340,
+      "presentation_max_abs_error": 0.0,
+      "spectral_max_abs_error": 2.220446049250313e-16,
+      "presentation_tolerance": 1e-07,
+      "spectral_tolerance": 5e-16,
+      "cancellation_checkpoints": 5,
+      "negative_cases": [
+        "unit-mismatch",
+        "alpha",
+        "unknown-role",
+        "grid-mismatch",
+        "revision-mismatch",
+        "roi-outside",
+        "overflow",
+        "source-budget",
+        "gamma-zero",
+        "contrast",
+        "level-extent",
+        "unordered-levels",
+        "roi-budget",
+        "missing-role",
+        "nonbinary-mask",
+        "file-budget"
+      ],
+      "assertion_probe": "passed",
+      "whole_vs_roi": "exact",
+      "subifd_profile": "five controls passed"
+    }
+  ],
+  "fixtures_sha256": {
+    "mask-0.tif": "3b53851d29a27ed351396e90243e5c6c033bbbeaa8eb1c573ff0e69858e12b14",
+    "mask-1.tif": "03838869b3e36a9d0a01f47bf2c50ce4b80ba7efccf779b58d6265ae2268551e",
+    "nir-0.tif": "e19a1ecc8c26e15439cc204bc969b8069e2cbc2b758b35cb9cb31b67f2f7e0d7",
+    "nir-1.tif": "c0131109a17011e506fee154c5f17ced9d595969ae14cf33f7b6ddebc6fe27de",
+    "rgb-0.tif": "d07f49d3fa14dacc97cce2860707d7f77165d3b30bad4ffc67c6f4649c9d3ceb",
+    "rgb-1.tif": "d1496e62fe3bbc1033c9affc44f57bda12e3092a12b16eb331226e6f972f1fe2"
+  }
+}

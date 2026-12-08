@@ -1,0 +1,184 @@
+[
+  {
+    "case": "oracle",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published"
+  },
+  {
+    "case": "cancel-before-read",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read"
+  },
+  {
+    "case": "cancel-after-read",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read"
+  },
+  {
+    "case": "cancel-after-statistics",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics"
+  },
+  {
+    "case": "cancel-after-presentation",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation"
+  },
+  {
+    "case": "cancel-before-publish",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish"
+  },
+  {
+    "case": "all-invalid",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published"
+  },
+  {
+    "case": "old-seed",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published"
+  },
+  {
+    "case": "fine-missing-preserves-old",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\n/tmp/dunia-final-independent-review/replay/cases/missing.tif: No such file or directory"
+  },
+  {
+    "case": "fine-missing-fresh-output",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\n/tmp/dunia-final-independent-review/replay/cases/missing.tif: No such file or directory"
+  },
+  {
+    "case": "fine-mask-128",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nValidity must be binary 0/255; edit coverage is not alpha"
+  },
+  {
+    "case": "unequal-units",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "Matching explicit reflectance units and numeric presentation required"
+  },
+  {
+    "case": "unequal-roles",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "Explicit ordered RGB/NIR roles required"
+  },
+  {
+    "case": "unequal-grid",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "RGB/NIR/mask must declare the same grid and level revision"
+  },
+  {
+    "case": "overflow-uint64",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "Expected bounded nonnegative integer"
+  },
+  {
+    "case": "zero-coarse-target",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "Invalid/undersampled overview request"
+  },
+  {
+    "case": "source-budget",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "Source level exceeds budget"
+  },
+  {
+    "case": "roi-budget",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "ROI outside grid or exceeds preview budget"
+  },
+  {
+    "case": "signed-nir-must-reject",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed"
+  },
+  {
+    "case": "explicit-unsigned-control",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published"
+  },
+  {
+    "case": "embedded-nodata-reject",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nEmbedded spatial/NoData metadata requires a separately qualified adapter"
+  },
+  {
+    "case": "actual-nir-dimension-mismatch",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nOnly declared u8 chunky uncompressed RGB/gray strip TIFF levels supported"
+  },
+  {
+    "case": "file-budget",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF exceeds 2 MiB input budget"
+  },
+  {
+    "case": "translated-origin-boundary",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published"
+  },
+  {
+    "case": "linked-ifd-profile",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nOnly declared u8 chunky uncompressed RGB/gray strip TIFF levels supported"
+  },
+  {
+    "case": "roi-boundary-16384",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published"
+  }
+]

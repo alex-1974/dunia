@@ -1,0 +1,2 @@
+# Raw qualification output is preserved byte-for-byte.
+/docs/evidence/**/*.log -whitespace
