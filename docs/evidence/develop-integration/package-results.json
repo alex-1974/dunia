@@ -1,0 +1,100 @@
+{
+  "color_commit": "195cc41c397d89046247aaf55c89a53c945fa4aa",
+  "source_sha256": {
+    "dub.sdl": "a74ea6ef363b63800b263e22a9668f3678b0534501637d07155e3baa6179c986",
+    "preview/dub.sdl": "935d0f92809896354120f94bf779d0ebd42c142304336bb51911c63642e58760",
+    "source/app.d": "50a0e80bbc0476f8443423ba8c7b1b29aef6f81be0b6ea5807cd6a31bbe838b2",
+    "source/dunia/theme/selection.d": "189feabeea726b0abe9aa95d1769a0d0856e9cb461442a1d70af2b83cc70f1c5",
+    "preview/source/app.d": "90c045807d69a77b667b924f6d8525bbc2693bbd8dba185ca8ac5cf04054ff95",
+    "preview/source/dunia/preview_cli.d": "149001c9fc31af3993a77ad9634ab65a94f099d45152bfc2ddbe80357977891c",
+    "preview/source/preview.d": "b6e4ac83d2a382500abb2cb37e20af5a97b18770be3840e830d5d71696d694ef"
+  },
+  "checks": [
+    {
+      "compiler": "dmd-2.113.0",
+      "stage": "theme-test",
+      "exit": 0,
+      "command": [
+        "dub-dlang-baseline",
+        "test",
+        "--build=debug",
+        "--compiler=/home/alexander/.local/bin/dmd-2.113.0",
+        "--force"
+      ]
+    },
+    {
+      "compiler": "dmd-2.113.0",
+      "stage": "theme-build",
+      "exit": 0,
+      "command": [
+        "dub-dlang-baseline",
+        "build",
+        "--compiler=/home/alexander/.local/bin/dmd-2.113.0",
+        "--force"
+      ]
+    },
+    {
+      "compiler": "dmd-2.113.0",
+      "stage": "theme-run",
+      "exit": 0,
+      "command": [
+        "/home/alexander/.cache/dunia-config-stage/dunia/dunia"
+      ]
+    },
+    {
+      "compiler": "dmd-2.113.0",
+      "stage": "preview-build",
+      "exit": 0,
+      "command": [
+        "dub-dlang-baseline",
+        "build",
+        "--root=preview",
+        "--compiler=/home/alexander/.local/bin/dmd-2.113.0",
+        "--force"
+      ]
+    },
+    {
+      "compiler": "ldc-1.43.0",
+      "stage": "theme-test",
+      "exit": 0,
+      "command": [
+        "dub-dlang-baseline",
+        "test",
+        "--build=debug",
+        "--compiler=/home/alexander/.local/bin/ldc-1.43.0",
+        "--force"
+      ]
+    },
+    {
+      "compiler": "ldc-1.43.0",
+      "stage": "theme-build",
+      "exit": 0,
+      "command": [
+        "dub-dlang-baseline",
+        "build",
+        "--compiler=/home/alexander/.local/bin/ldc-1.43.0",
+        "--force"
+      ]
+    },
+    {
+      "compiler": "ldc-1.43.0",
+      "stage": "theme-run",
+      "exit": 0,
+      "command": [
+        "/home/alexander/.cache/dunia-config-stage/dunia/dunia"
+      ]
+    },
+    {
+      "compiler": "ldc-1.43.0",
+      "stage": "preview-build",
+      "exit": 0,
+      "command": [
+        "dub-dlang-baseline",
+        "build",
+        "--root=preview",
+        "--compiler=/home/alexander/.local/bin/ldc-1.43.0",
+        "--force"
+      ]
+    }
+  ]
+}

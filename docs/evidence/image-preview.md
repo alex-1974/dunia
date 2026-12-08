@@ -1,3 +1,5 @@
+> Historical initial standalone qualification at the provider/source revisions below. Current develop integration is recorded in [the follow-up](image-preview-followup.md).
+
 # Image-preview consumer qualification — 2026-12-08
 
 Scope: the independent `dunia-image-pipeline` clone, branch

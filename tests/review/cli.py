@@ -185,6 +185,10 @@ assert all(a==[v]*16384 for a,v in zip(frame['planes'],[0,f32(128/255),1]))
 assert frame['vegetation_response']==[1]*16384 and frame['validity']==[255]*16384
 
 dump(P/'results.json',RESULTS)
-dump(P/'sha256.json',{str(x.relative_to(P)):hashlib.sha256(x.read_bytes()).hexdigest()
-                      for x in [P/'frozen/source/preview.d',P/'frozen/source/app.d',P/'preview',P/'check.py']})
+# Author adaptation: bind replay evidence to current package sources and the
+# actual executable, instead of assuming the original reader's /tmp layout.
+R = pathlib.Path(__file__).resolve().parents[2]
+dump(P/'sha256.json',{str(x):hashlib.sha256(x.read_bytes()).hexdigest()
+                      for x in [*sorted((R/'preview/source').rglob('*.d')),EXE,pathlib.Path(__file__).resolve()]})
+assert all(x['matches_expected'] for x in RESULTS), 'Independent case expectation mismatch'
 print(json.dumps([dict(case=x['case'],exit=x['actual_exit'],expected=x['expected_exit']) for x in RESULTS],indent=2))

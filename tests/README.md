@@ -13,20 +13,21 @@ python3 tests/qualify.py \
   --ldc /path/to/ldc-1.43.0/bin/ldc2
 ```
 
-The other exact released packages listed in `tests/qualify.py` must be available
-in the consumer's `.dub/packages` or the normal user package cache. If needed,
-fetch each version with `dub fetch name@version --cache=local` here first.
+Cached exact release sources are reused when available. On a fresh machine,
+DUB fetches the exact selections into each private consumer cache.
 The script copies cached release sources into private per-consumer caches;
 qualification builds occur inside this tree. `dub describe` verifies resolved
 versions and registry-cache paths. There is no `dub add-local`, sibling edit,
 DDox run or tracked recipe override.
 
 The candidate is exported with `git archive` at exact commit
-`526cdf850cbb5ab744e1a3bb857753543004837e`, irrespective of its working tree.
+`b9b922948a335464981cfbbe1d665d76cfb9aed1`, irrespective of its working tree.
 Only ignored `.qualification/candidate/dub.json` and its selections override
 imageio with that private snapshot. Imagery remains the registry 0.5.0 artifact.
-Remove the generated `.qualification/` directory to replay from a fresh snapshot.
-The root `dub.sdl` always retains ordinary version requirements.
+Choose a fresh `--work-root .qualification/replay-name` for a new snapshot; mismatched existing snapshots are rejected.
+The preview package retains ordinary version requirements.
+The default theme application retains its existing development color path;
+its incompatible API generation is built separately, not silently substituted.
 
 The seven build/run cells are one released-0.1.1 DMD 2.113 debug baseline
 (expected RGB failure) and six candidate cells: DMD 2.111.0, DMD 2.113.0 and
@@ -51,3 +52,13 @@ calibration or fixture result is treated as a satellite scene or GUI review.
 Detailed output, stdout/stderr build logs, fixture hashes, exports, dependency
 paths and compiler versions live under ignored `.qualification/`. A compact
 retained report is in [the evidence note](../docs/evidence/image-preview.md).
+
+CI uses `--only-compiler "$DC"` for one released failure control plus debug and
+checked-optimized candidate cells. Unique log names include the executable
+name and a path digest, so versioned wrapper paths cannot overwrite one
+another's logs. Every source module and entry point is hashed in the report.
+
+The default theme build is checked by the existing application CI against its
+explicit color-d development dependency. It is not counted as a preview pixel
+oracle pass. A single executable linking both color API generations remains
+outside this integration slice.

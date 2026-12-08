@@ -1,6 +1,6 @@
 # CLI image preview
 
-`dunia <preview.json>` is a concrete Linux application integration slice for
+`dunia-preview <preview.json>` is a concrete Linux application integration slice for
 [imagery #146](https://github.com/alex-1974/imagery-d/issues/146), contributing
 the descriptor/ownership side of
 [#145](https://github.com/alex-1974/imagery-d/issues/145).
@@ -12,8 +12,8 @@ Generate the independent example data with:
 
 ```sh
 python3 tests/qualify.py --fixtures-only
-dub build --cache=local --compiler=dmd
-./dunia .qualification/fixtures/preview.json
+dub build --root=preview --cache=local --compiler=dmd
+./preview/dunia-preview .qualification/fixtures/preview.json
 ```
 
 With imageio 0.1.1 this example deliberately fails at the RGB decoder boundary.

@@ -1,0 +1,9 @@
+             Generating test runner configuration 'dunia-test-application' for 'application' (executable).
+     Warning Excluding main source file source/app.d from test.
+    Starting Performing "debug" build using /home/alexander/.local/bin/dmd-2.113.0 for x86_64.
+    Building error-d 0.4.2: building configuration [library]
+    Building color-d ~master: building configuration [library]
+    Building dunia ~master: building configuration [dunia-test-application]
+     Linking dunia-test-application
+     Running dunia-test-application 
+All unit tests have been run successfully.

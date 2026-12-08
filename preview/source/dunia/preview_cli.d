@@ -23,7 +23,7 @@ int runPreviewCli(string[] args)
     }
     if (args.length != 2)
     {
-        stderr.writeln("Usage: dunia <preview-manifest.json>");
+        stderr.writeln("Usage: dunia-preview <preview-manifest.json>");
         return 2;
     }
     try

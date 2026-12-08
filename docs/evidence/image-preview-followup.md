@@ -33,3 +33,40 @@ added alongside that existing no-argument flow, preserving its dependencies
 and behavior. The decoder remains an unreleased candidate by the maintainer's
 explicit decision. No GUI deployment, embedded GeoTIFF interpretation, viewport
 cache acceptance or manual multi-tool scene review is claimed.
+
+
+## Final develop integration
+
+The existing theme entry point, module and root dependency recipe are preserved
+byte-for-byte against develop9f0a6c1. Preview is a separate application package
+under preview/, invoked with dub build --root=preview. Released imagery0.5.0
+requires color0.4.0 decoder APIs absent from current color develop; the existing
+theme needs newer gamut APIs absent from released color0.4.0. DUB path selections
+also span configurations, so a separate package/lockfile is necessary. A single
+combined executable/GUI remains future integration work.
+
+Final preview sources pass seven cells with prepared imageio head b9b9229:
+six candidate runs over DMD2.111.0/DMD2.113.0/LDC1.43.0 in debug and checked
+optimization, plus the expected released0.1.1 RGB failure control. Each candidate
+checks340 oracle pixels,16 rejected inputs,five cancellation checkpoints,
+whole/ROI identity and enabled assertions. All current module/test hashes match
+the retained report. Unique compiler/path-derived log names avoid the earlier
+wrapper-label collision; older collision logs are not final receipts.
+
+An isolated workspace layout additionally builds the actual root theme and
+preview package recipes with DMD2.113.0/LDC1.43.0: all eight stages pass, including
+both no-argument theme executions. That root discovery smoke is not substantive
+unit coverage. Its color snapshot is exactly195cc41. Raw command logs and recipe/
+module hashes are retained under develop-integration/. Failed earlier combined
+API/configuration attempts remain local diagnostics and are not acceptance.
+
+The author replay of all26 retained independent cases passes against the final
+preview executable. The reusable replay checker now hashes actual package
+sources/executable and fails on any expected-exit mismatch; the original partial
+reader files/results remain unchanged. No new independent final review is
+implied by that author replay. Hosted checks evaluate the committed source next.
+
+Imageio0.1.2 remains prepared and unmerged by the maintainer's explicit decision.
+This preview contribution is reviewable; it does not complete the released
+Dependency or deployed viewport/cache acceptance of imagery#145, nor manual
+multi-tool scene acceptance#187. No release or publication is performed.

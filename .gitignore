@@ -12,3 +12,9 @@ __dummy.html
 /.qualification/
 /dub.selections.json
 __pycache__/
+
+/dunia-preview
+
+/preview/.dub/
+/preview/dub.selections.json
+/preview/dunia-preview

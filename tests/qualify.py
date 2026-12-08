@@ -19,7 +19,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / ".qualification"
-CANDIDATE = "795cb2e21f3098ff94f7bac7f68b0aa43bc1ab67"
+CANDIDATE = "b9b922948a335464981cfbbe1d665d76cfb9aed1"
 VERSIONS = {
     "color-d": "0.4.0", "compression-d": "0.3.0", "containers-d": "0.3.1",
     "error-d": "0.4.2", "imageio-d": "0.1.1", "imagery-d": "0.5.0",
@@ -299,14 +299,14 @@ def prepare_recipe(name, candidate_repo=None, candidate_ref=CANDIDATE):
         dependencies["imageio-d"] = {"path": "../vendor/imageio-d"}
         versions["imageio-d"] = {"path": "../vendor/imageio-d"}
     recipe = dict(name=f"dunia-preview-{name}", targetType="executable", targetName="preview",
-                  sourcePaths=[os.path.relpath(ROOT / "source", folder)], dependencies=dependencies,
+                  sourcePaths=[os.path.relpath(ROOT / "preview/source", folder)], dependencies=dependencies,
                   buildTypes={"checked-optimized": {"buildOptions": ["optimize", "inline", "debugInfo"]}})
     dump(folder / "dub.json", recipe)
     dump(folder / "dub.selections.json", dict(fileVersion=1, versions=versions))
     # Copy only already-fetched release package sources; this is a private cache,
     # not a version/path override and not a modification of the shared DUB cache.
     cache = folder / ".dub" / "packages"
-    if not cache.exists():
+    if not cache.exists() and (ROOT / ".dub" / "packages").exists():
         shutil.copytree(ROOT / ".dub" / "packages", cache, ignore=shutil.ignore_patterns(".dub"))
     for package, version in VERSIONS.items():
         if candidate_repo and package == "imageio-d":
@@ -320,7 +320,7 @@ def prepare_recipe(name, candidate_repo=None, candidate_ref=CANDIDATE):
                 shutil.copytree(source, destination, ignore=shutil.ignore_patterns(".dub"))
                 break
         else:
-            raise RuntimeError(f"Fetch {package}@{version} into the consumer's local DUB cache first")
+            pass # DUB fetches exact selections into this private cache on a fresh machine.
     return folder
 
 
@@ -331,6 +331,7 @@ def main():
     parser.add_argument("--candidate-repo", type=Path)
     parser.add_argument("--candidate-ref", default=CANDIDATE, help="Exact 40-character provider commit")
     parser.add_argument("--work-root", type=Path, default=WORK, help="Private generated evidence/cache root")
+    parser.add_argument("--only-compiler", type=Path, help="One CI compiler: released baseline plus debug/checked-optimized candidate")
     parser.add_argument("--dmd-floor", type=Path)
     parser.add_argument("--dmd-current", type=Path)
     parser.add_argument("--ldc", type=Path)
@@ -345,22 +346,24 @@ def main():
     if args.fixtures_only:
         print(fixtures_dir / "preview.json")
         return
-    if not all([args.candidate_repo, args.dmd_floor, args.dmd_current, args.ldc]):
+    if args.only_compiler:
+        args.dmd_current = args.only_compiler
+    if not args.candidate_repo or (not args.only_compiler and not all([args.dmd_floor, args.dmd_current, args.ldc])):
         parser.error("Qualification requires --candidate-repo, --dmd-floor, --dmd-current and --ldc")
     report = dict(candidate_commit=args.candidate_ref, released_dependencies=VERSIONS,
         source_sha256={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in [*sorted((ROOT/"source").glob("*.d")),Path(__file__).resolve()]}, cells=[])
+            for p in [*sorted((ROOT/"source").rglob("*.d")), *sorted((ROOT/"preview").rglob("*.d")), Path(__file__).resolve()]}, cells=[])
     baseline = prepare_recipe("released")
     candidate = prepare_recipe("candidate", args.candidate_repo, args.candidate_ref)
     for provider, folder, compiler, kind in [
         ("released", baseline, args.dmd_current, "debug"),
-        *[("candidate", candidate, c, b) for c in [args.dmd_floor, args.dmd_current, args.ldc]
+        *[("candidate", candidate, c, b) for c in ([args.only_compiler] if args.only_compiler else [args.dmd_floor, args.dmd_current, args.ldc])
           for b in ["debug", "checked-optimized"]],
     ]:
         print(f"Building {provider} {compiler} {kind}", flush=True)
         p, seconds = command(["dub", "build", "--cache=local", f"--compiler={compiler}",
                               f"--build={kind}", "--force"], cwd=folder)
-        label = f"{provider}-{compiler.parents[2].name if compiler.name == 'dmd' else compiler.parents[1].name}-{kind}"
+        label = f"{provider}-{compiler.name}-{hashlib.sha256(str(compiler).encode()).hexdigest()[:10]}-{kind}"
         (WORK / f"{label}.log").write_text(p.stdout+p.stderr)
         assert p.returncode == 0, p.stdout+p.stderr
         version, _ = command([compiler, "--version"])

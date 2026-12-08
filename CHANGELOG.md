@@ -4,6 +4,10 @@ All notable changes to Dunia will be documented in this file.
 
 ## Unreleased
 
+- Preserve the default theme consumer; add the bounded Linux image preview as
+  a separate DUB package because current theme/imagery color API
+  generations are incompatible. Decoder candidate remains unpublished.
+
 ### Added
 
 - Initial application repository scaffold.

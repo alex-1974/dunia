@@ -1,0 +1,6 @@
+Dunia color-d theme consumer
+dark background contrast=18.4245 deltaEOK=0.8238 rgb=(0.9577, 0.9760, 1.0000)
+light background contrast=18.5527 deltaEOK=0.8808 rgb=(0.0013, 0.0067, 0.0208)
+prepared_static_theme_bytes=648
+runtime_theme_build_ns_per_theme=16305.06 benchmark_checksum=2898.292725
+Dunia color-d consumer correctness: PASS

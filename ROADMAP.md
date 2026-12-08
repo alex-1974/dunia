@@ -46,10 +46,11 @@ Status: **complete**.
 Evidence: `docs/research/color-d-theme-consumer.md`.
 ## Bounded image-preview application contribution — imagery #145/#146
 
-The initial bounded consumer was built on master `69d1b35`. It is now integrated
-with develop, preserving the existing theme consumer and its explicit color-d
-path dependency. Running without arguments continues to validate the theme; a
-manifest argument selects the image-preview CLI.
+The initial bounded consumer was built on master `69d1b35` and is now integrated
+with develop as a separate preview package. The default theme
+consumer remains intact. Its development color API is incompatible with the
+released imagery/color generation, so combined-executable integration remains
+future work rather than a falsely passing dependency override.
 
 Implemented: a Linux CLI manifest -> overview/ROI -> independent native owners
 -> masked RGB statistics -> explicit aligned NIR/red spectral response ->

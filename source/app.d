@@ -110,7 +110,7 @@ private void benchmarkRuntimeThemeConstruction()
 }
 
 
-private void runThemeConsumer()
+void main()
 {
     writeln(
         "Dunia color-d theme consumer"
@@ -247,16 +247,4 @@ private void runThemeConsumer()
     writeln(
         "Dunia color-d consumer correctness: PASS"
     );
-}
-
-
-int main(string[] args)
-{
-    if (args.length > 1)
-    {
-        import dunia.preview_cli : runPreviewCli;
-        return runPreviewCli(args);
-    }
-    runThemeConsumer();
-    return 0;
 }
