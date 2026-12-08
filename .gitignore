@@ -9,3 +9,6 @@ __dummy.html
 *.exe
 /dunia
 /dunia.exe
+/.qualification/
+/dub.selections.json
+__pycache__/

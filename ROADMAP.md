@@ -44,3 +44,24 @@ This milestone does not select a GUI toolkit or renderer.
 Status: **complete**.
 
 Evidence: `docs/research/color-d-theme-consumer.md`.
+## Bounded image-preview application contribution — imagery #145/#146
+
+The initial bounded consumer was built on master `69d1b35`. It is now integrated
+with develop, preserving the existing theme consumer and its explicit color-d
+path dependency. Running without arguments continues to validate the theme; a
+manifest argument selects the image-preview CLI.
+
+Implemented: a Linux CLI manifest -> overview/ROI -> independent native owners
+-> masked RGB statistics -> explicit aligned NIR/red spectral response ->
+brightness/contrast/gamma -> owned JSON export pipeline. The application owns
+serial coarse/fine publication, progress and deterministic cancellation.
+
+Qualification and remaining acceptance are recorded in
+[docs/evidence/image-preview.md](docs/evidence/image-preview.md).
+The RGB case requires the privately qualified imageio 0.1.2 candidate; the
+released 0.1.1 failure remains a blocker. No GUI is selected or deployed.
+
+Remaining: qualify the released decoder correction; integrate and validate
+metadata/owners in a real Dunia viewport/cache; obtain the source/grid/revision
+bound, manually reviewed multi-tool scenes required by imagery #187. Synthetic
+TIFFs are numerical/application evidence, not human scene review.
