@@ -179,6 +179,9 @@ private RasterLease!ubyte readOwned(string path, InputLevel level, Region2D roi,
     const plan = planRegion(source,roi.x,roi.y,roi.width,roi.height);
     enforce(plan.ok, "TIFF planning failed");
     const info = plan.plan.info;
+    static if (__traits(hasMember, typeof(info), "hasSubIfds"))
+        enforce(!info.hasSubIfds,
+            "Embedded SubIFDs require a separately qualified adapter");
     enforce(info.width == level.shape.width && info.height == level.shape.height &&
         info.samplesPerPixel == bands &&
         (info.bitsPerSample == 8 || (bands == 3 && info.bitsPerSample == 0)) && info.compression == 1 &&
@@ -198,6 +201,10 @@ private RasterLease!ubyte readOwned(string path, InputLevel level, Region2D roi,
     // the qualified provider rejects signed or malformed SampleFormat tags.
     auto decoded = openTiffRegion(source,roi.x,roi.y,roi.width,roi.height);
     enforce(decoded.ok, "TIFF decode failed: " ~ decoded.error.to!string);
+    // Older published providers lack this admission fact. Preserve their
+    // decoder failure control, but never publish a successful unknown profile.
+    static if (!__traits(hasMember, typeof(info), "hasSubIfds"))
+        enforce(false, "Decoder cannot establish absent SubIFDs");
     auto owned = materializeUbyte(decoded.image.region,maxRoiPixels*bands);
     enforce(owned.hasValue, "Native materialization failed");
     RasterLease!ubyte result = owned.value();

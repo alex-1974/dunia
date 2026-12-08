@@ -1,0 +1,520 @@
+[
+  {
+    "case": "odd-dimensions-dual-origin-boundary",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "seconds": 0.0033497650001663715,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n",
+    "oracle": "RGB float32, spectral scalar, provenance, both translated origin bounds, odd outward ROI, affine/extent/center"
+  },
+  {
+    "case": "coarse-empty",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0018417139945086092,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue array index is out of range\n"
+  },
+  {
+    "case": "coarse-one",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.001973557002202142,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue array index is out of range\n"
+  },
+  {
+    "case": "coarse-null",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017156829999294132,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an array\n"
+  },
+  {
+    "case": "coarse-scalar",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017307159941992722,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an array\n"
+  },
+  {
+    "case": "coarse-three",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "seconds": 0.0029586520031443797,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "roi-short",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017946260049939156,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Four ROI coordinates required\n"
+  },
+  {
+    "case": "roi-null",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017902969993883744,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an array\n"
+  },
+  {
+    "case": "affine-short",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.001703335998172406,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Six affine coefficients required\n"
+  },
+  {
+    "case": "number-string",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017837859995779581,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not a floating type\n"
+  },
+  {
+    "case": "number-bool",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0018359889945713803,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not a floating type\n"
+  },
+  {
+    "case": "number-null",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0018867799954023212,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not a floating type\n"
+  },
+  {
+    "case": "levels-empty",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017876199999591336,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "One to eight declared levels required\n"
+  },
+  {
+    "case": "levels-object",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0016182090039364994,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an array\n"
+  },
+  {
+    "case": "roles-null",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0018465519970050082,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an array\n"
+  },
+  {
+    "case": "root-null",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015923899991321377,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an object\n"
+  },
+  {
+    "case": "root-array",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015750930033391342,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an object\n"
+  },
+  {
+    "case": "root-integer",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015378540047095157,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an object\n"
+  },
+  {
+    "case": "truncated-json",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0018318840011488646,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Unexpected end of data. (Line 1:10)\n"
+  },
+  {
+    "case": "invalid-utf8",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015613319992553443,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Invalid UTF-8 sequence (at index 1)\n"
+  },
+  {
+    "case": "oversized-json",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015704729958088137,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Manifest exceeds 64 KiB\n"
+  },
+  {
+    "case": "deep-json",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.002333790995180607,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "JSONValue is not an object\n"
+  },
+  {
+    "case": "missing-source",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0016667430027155206,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Key not found: source\n"
+  },
+  {
+    "case": "missing-crs",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015658240008633584,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Key not found: crs\n"
+  },
+  {
+    "case": "missing-roi",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017345609958283603,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Key not found: roi\n"
+  },
+  {
+    "case": "missing-coarse_target",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0017649700021138415,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Key not found: coarse_target\n"
+  },
+  {
+    "case": "missing-gamma",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0016107740011648275,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Key not found: gamma\n"
+  },
+  {
+    "case": "missing-levels",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0015394960064440966,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "Key not found: levels\n"
+  },
+  {
+    "case": "orientation-bottom-left",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "seconds": 0.0029789219988742843,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "orientation-rotated",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "seconds": 0.0029821930002071895,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "subifd-self",
+    "expected_exit": 1,
+    "actual_exit": 0,
+    "matches_expected": false,
+    "seconds": 0.0031711319970781915,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "extra-alpha-tag",
+    "expected_exit": 1,
+    "actual_exit": 0,
+    "matches_expected": false,
+    "seconds": 0.002795176005747635,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "signed-rgb",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0023389339985442348,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "mixed-sample-format",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0023275089988601394,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "duplicate-sample-format",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0022789600043324754,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "bad-sample-format-count",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0024869940025382675,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "bad-sample-format-type",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.002280132997839246,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "predictor-unsupported",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.002422890996967908,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF decode failed: unsupportedLayout\n"
+  },
+  {
+    "case": "subifd-real",
+    "expected_exit": 1,
+    "actual_exit": 0,
+    "matches_expected": false,
+    "seconds": 0.00301243900321424,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "empty-tiff",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.002359972000704147,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "truncated-header",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.002414310998574365,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "bad-ifd-offset",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0023029099975246936,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "truncated-directory",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0029034120016149245,
+    "output_exists": false,
+    "output_files": [],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n"
+  },
+  {
+    "case": "seed-complete",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "seconds": 0.0031754250012454577,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "bad-fine-preserves-files",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.002315926001756452,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nTIFF planning failed\n",
+    "prior_exports_preserved": true
+  },
+  {
+    "case": "io-seed",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "matches_expected": true,
+    "seconds": 0.003058731999772135,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "io-second-file-failure",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "matches_expected": true,
+    "seconds": 0.0028867099972558208,
+    "output_exists": true,
+    "output_files": [
+      "coarse.json",
+      "current.json",
+      "current.json.tmp",
+      "receipt.json"
+    ],
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n/tmp/dunia-final-independent-review/novel/export-io-failure/current.json: Is a directory\n",
+    "documented_bundle_limit": "coarse replaced; current remains blocking directory; old receipt preserved; current.json.tmp remains"
+  }
+]

@@ -19,7 +19,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / ".qualification"
-CANDIDATE = "b9b922948a335464981cfbbe1d665d76cfb9aed1"
+CANDIDATE = "9ba87c56fee4e2a0a16e4a205dea520e9c000032"
 VERSIONS = {
     "color-d": "0.4.0", "compression-d": "0.3.0", "containers-d": "0.3.1",
     "error-d": "0.4.2", "imageio-d": "0.1.1", "imagery-d": "0.5.0",
@@ -379,6 +379,11 @@ def main():
                 assert selected[name]["version"] == expected
                 assert "/packages/" in selected[name]["path"], selected[name]
         checks = verify(folder / "preview", fixtures_dir, q, baseline=provider == "released")
+        if provider == "candidate":
+            profile, _ = command(["python3", ROOT / "tests/review/subifd.py", folder / "preview", WORK / (label + "-subifd")])
+            (WORK / (label + "-subifd.log")).write_text(profile.stdout + profile.stderr)
+            assert profile.returncode == 0, profile.stdout + profile.stderr
+            checks["subifd_profile"] = "five controls passed"
         report["cells"].append(dict(provider=provider, compiler=str(compiler),
                                     version=version.stdout.splitlines()[0], build=kind,
                                     build_seconds=seconds, selected_packages=selected, **checks))

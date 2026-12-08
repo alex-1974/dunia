@@ -70,3 +70,30 @@ Imageio0.1.2 remains prepared and unmerged by the maintainer's explicit decision
 This preview contribution is reviewable; it does not complete the released
 Dependency or deployed viewport/cache acceptance of imagery#145, nor manual
 multi-tool scene acceptance#187. No release or publication is performed.
+
+
+## Independent F1 and correction
+
+The final independent review of a11e795 found one P2: a valid embedded3x2
+SubIFD overview with zero NextIFD crossed the declared separate-file profile.
+It reproduced with GDAL confirmation; no wrong-pixel or memory-safety effect
+was shown. Original report,48 additional bounded invocations and26-case replay
+are retained under final-independent-review/. Other recorded malformed-tag and
+filesystem observations keep their explicitly limited status.
+
+Imageio source9ba87c56fee4e2a0a16e4a205dea520e9c000032 now exposes raw SubIFD
+presence and first declared count for classic/BigTIFF, independently of zero
+count or malformed type. It performs no child traversal. The application rejects
+that presence, and an older provider lacking the fact cannot publish an
+otherwise successful frame. Decoder policy stays in imageio; no application
+TIFF parser or new trust boundary was introduced.
+
+The corrected application passes all seven preview cells with exact9ba87c56.
+Each candidate additionally passes five permanent F1 controls: absent-tag
+positive, valid real overview, self-link, present-zero-count and independent
+NextIFD-only negative. The real fixture and differential controls are retained
+under tests/fixtures/subifd; old a11e795 fails the real-overview assertion.
+All26 earlier independent cases pass again in an author replay. Current source/
+runner identities match the retained subifd-correction/report.json; earlier
+standalone/integration reports remain historical. Final independent closure
+and hosted acceptance are evaluated on the resulting committed head.

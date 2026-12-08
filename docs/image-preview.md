@@ -55,7 +55,10 @@ Supported levels are separate, uncompressed strip TIFF files, chunky u8 RGB
 (photometric 2, exactly three samples) and grayscale NIR/mask (photometric 1,
 one sample). TIFF level dimensions must match the manifest. Embedded GeoTIFF
 spatial or GDAL NoData tags are rejected in this profile rather than overwritten.
-Only north-up nonsingular metre affines are admitted; all levels must share the
+Both linked NextIFDs and any SubIFDs tag (including zero-count or malformed
+presence) are rejected using provider metadata; the application does not parse
+a second TIFF directory itself. A provider without that presence fact cannot
+publish a successful frame. Only north-up nonsingular metre affines are admitted; all levels must share the
 same pixel-corner extent. Files with embedded overviews, alpha, tiled/compressed
 data, u16/float input, rotation or other units are outside this slice.
 

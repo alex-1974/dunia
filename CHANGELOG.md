@@ -4,6 +4,9 @@ All notable changes to Dunia will be documented in this file.
 
 ## Unreleased
 
+- Reject embedded SubIFD overviews using explicit provider presence metadata,
+  including zero-count tags; retain independent real-overview/NextIFD controls.
+
 - Preserve the default theme consumer; add the bounded Linux image preview as
   a separate DUB package because current theme/imagery color API
   generations are incompatible. Decoder candidate remains unpublished.

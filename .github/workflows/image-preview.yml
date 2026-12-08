@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: alex-1974/imageio-d
-          ref: b9b922948a335464981cfbbe1d665d76cfb9aed1
+          ref: 9ba87c56fee4e2a0a16e4a205dea520e9c000032
           path: deps/imageio-candidate
       - uses: dlang-community/setup-dlang@v2
         with:
@@ -31,7 +31,7 @@ jobs:
         run: >-
           python3 tests/qualify.py
           --candidate-repo deps/imageio-candidate
-          --candidate-ref b9b922948a335464981cfbbe1d665d76cfb9aed1
+          --candidate-ref 9ba87c56fee4e2a0a16e4a205dea520e9c000032
           --work-root .qualification/ci
           --only-compiler "$DC"
       - uses: actions/upload-artifact@v4

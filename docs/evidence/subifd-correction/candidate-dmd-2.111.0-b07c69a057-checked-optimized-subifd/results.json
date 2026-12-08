@@ -1,0 +1,37 @@
+[
+  {
+    "case": "absent",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output_exists": true,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nfine-after-read\nfine-after-statistics\nfine-after-presentation\nfine-before-publish\nfine-published\n"
+  },
+  {
+    "case": "real-subifd",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output_exists": false,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nEmbedded SubIFDs require a separately qualified adapter\n"
+  },
+  {
+    "case": "self-subifd",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output_exists": false,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nEmbedded SubIFDs require a separately qualified adapter\n"
+  },
+  {
+    "case": "zero-count",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output_exists": false,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nEmbedded SubIFDs require a separately qualified adapter\n"
+  },
+  {
+    "case": "next-only",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output_exists": false,
+    "stderr": "coarse-before-read\ncoarse-after-read\ncoarse-after-statistics\ncoarse-after-presentation\ncoarse-before-publish\ncoarse-published\nfine-before-read\nOnly declared u8 chunky uncompressed RGB/gray strip TIFF levels supported\n"
+  }
+]

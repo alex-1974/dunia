@@ -21,7 +21,7 @@ versions and registry-cache paths. There is no `dub add-local`, sibling edit,
 DDox run or tracked recipe override.
 
 The candidate is exported with `git archive` at exact commit
-`b9b922948a335464981cfbbe1d665d76cfb9aed1`, irrespective of its working tree.
+`9ba87c56fee4e2a0a16e4a205dea520e9c000032`, irrespective of its working tree.
 Only ignored `.qualification/candidate/dub.json` and its selections override
 imageio with that private snapshot. Imagery remains the registry 0.5.0 artifact.
 Choose a fresh `--work-root .qualification/replay-name` for a new snapshot; mismatched existing snapshots are rejected.
@@ -62,3 +62,8 @@ The default theme build is checked by the existing application CI against its
 explicit color-d development dependency. It is not counted as a preview pixel
 oracle pass. A single executable linking both color API generations remains
 outside this integration slice.
+
+The final candidate also executes tests/review/subifd.py per debug/checked-optimized
+cell. Five permanent controls enforce the separate-image-directory profile;
+presence is independent of count0. Original independent F1 remains retained,
+with source-bound author correction receipts and separate reviewer closure.
